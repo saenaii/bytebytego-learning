@@ -40,6 +40,14 @@
 
 2. **Record conversation summaries in `tracker.md`** — After each AI interaction, append a 1-sentence summary under today's date section in the relevant `tasks/tracker.md` for the current `system-design/*/` context. If no date section exists for today, create one (`## YYYY-MM-DD`). If multiple conversations occur in one day, append new records below the existing ones. If the working directory doesn't clearly map to a tracker file, ask the user which tracker to update.
 
+## Skill Usage Rules
+
+1. **Use repository skills from `.agents/skills/` when the task matches** — before starting a matching task, read and follow the relevant `SKILL.md` under `.agents/skills/`:
+   - `mock-interview` — when the user asks for a mock interview, interview practice, or evaluation of explanations on `coding-interview/*` or `system-design/*` topics.
+   - `implement-design` — when the user asks to synthesize `design.md` or implement/build/continue a runnable project under `system-design/*`.
+   - `system-design` — when the user asks to create a new system-design study topic from a ByteByteGo course URL, update the index, and add its tracker entry.
+2. **Respect skill boundaries** — if multiple skills could apply, pick the one matching the requested action (interview vs. design/implementation vs. new study topic) and do not use a skill for documentation-only, unrelated code, commit, or push work unless the user explicitly requests it.
+
 ## Implement Rule: Structural Prompt Normalizer for Live Demos
 
 ### 1. Trigger Condition
